@@ -1,0 +1,26 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/proyecto-kreatika",
+      "destination": "/#kreatika",
+      "permanent": false
+    },
+    {
+      "source": "/proyecto-freeport",
+      "destination": "/#ss26",
+      "permanent": false
+    },
+    {
+      "source": "/proyecto-sensual-flora",
+      "destination": "/#flora",
+      "permanent": false
+    },
+    {
+      "source": "/proyecto-ai-workflows",
+      "destination": "/#ia",
+      "permanent": false
+    }
+  ]
+}
