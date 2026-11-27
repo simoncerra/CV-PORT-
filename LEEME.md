@@ -1,58 +1,31 @@
-# LEEME · Cómo subir la web
+# LEEME · Portafolio, versión 7
 
-Esta carpeta tiene **60 archivos de la web**, más este LEEME. Todos van **sueltos**, sin carpetas y sin cambiarles el nombre.
+Son **93 archivos de la web**, más este LEEME. Todos van **sueltos**, sin carpetas y sin cambiarles el nombre.
 
-> Este LEEME es solo una guía: la web no lo necesita. Si lo subes, cualquiera podrá abrirlo en `tu-direccion/LEEME.md`. Para que no quede público, selecciona todo (Ctrl + A) y quítalo de la selección con Ctrl + clic antes de arrastrar.
+> Este LEEME es solo una guía: la web no lo necesita. Si lo subes, cualquiera podrá abrirlo en `tu-direccion/LEEME.md`. Para dejarlo fuera: Ctrl + A, luego Ctrl + clic sobre `LEEME.md`, y arrastra los demás.
+
+## Cómo subirlo
+
+En tu repositorio: **Add file → Upload files**, arrastra los 93 archivos **en una sola tanda** (GitHub admite hasta 100 por tanda) y haz clic en **Commit changes**.
+
+Los archivos con el mismo nombre se reemplazan. Los de la versión anterior que sobren no los usa la web nueva.
+
+Espera a que Vercel muestre el despliegue en **Ready**, abre tu página y oprime **Ctrl + F5**.
 
 ## Si lo sube otra consola
 
-Entrégale esta instrucción:
+> Sube estos archivos tal cual a la raíz, sin crear carpetas y sin renombrarlos. No rediseñes ni cambies textos. No quites el degradé ni agregues fondo negro.
 
-> Sube estos archivos tal cual a la raíz, sin crear carpetas y sin renombrarlos. No rediseñes ni cambies textos. No agregues modo oscuro: la web va siempre en fondo claro.
+## Cómo comprobar
 
-## 1. Crear el repositorio en GitHub
-
-1. En github.com: **+ → New repository**.
-2. **Repository name:** `portafolio-web` (si ya existe, otro nombre).
-3. Elige **Private** y activa **Add a README file**.
-4. **Create repository**.
-5. **Add file → Upload files**.
-6. Arrastra los 60 archivos de la web.
-7. Espera a que carguen todos y haz clic en **Commit changes**.
-
-`index.html` debe verse suelto, no dentro de una carpeta.
-
-## 2. Conectarlo en Vercel
-
-**No crees otro proyecto ni borres el actual.** Así conservas tu dirección.
-
-1. En vercel.com, abre tu proyecto actual.
-2. **Settings → Git**.
-3. Si aparece el repositorio viejo: **Disconnect** y confirma.
-4. Elige **GitHub**, busca el repositorio nuevo y haz clic en **Connect**.
-5. Si no aparece, configura los permisos de GitHub (**Adjust GitHub App Permissions** o **Configure GitHub App**) y dale acceso a ese repositorio.
-
-## 3. Publicar
-
-1. En el repositorio nuevo abre `README.md`, haz clic en el lápiz, escribe cualquier palabra y haz clic en **Commit changes**.
-2. En Vercel, **Deployments**: espera a que el nuevo diga **Ready** y **Production**.
-3. Abre tu página y oprime **Ctrl + F5**.
-
-Si sale un error, revisa en **Settings**, en la sección **Build**: **Framework Preset** en **Other**, sin comando de compilación y sin subcarpeta en **Root Directory**.
-
-## 4. Comprobar
-
-- `/` abre el portafolio y `/cv` abre la hoja de vida. «Atrás» regresa.
-- El probador gira solo, se deja arrastrar y marca las 6 cotas.
-- «ES / EN» cambia el idioma.
-- «Descargar CV (PDF)» baja el PDF.
-- Las fotos cargan y se amplían al tocarlas.
-- El fondo es claro, aunque el equipo esté en modo oscuro.
-- En celular la página no se mueve hacia los lados.
-
-## 5. Borrar el repositorio viejo
-
-Solo cuando la página nueva funcione: repositorio **viejo** → **Settings** → **Danger Zone** → **Delete this repository**. Borra de una vez todos sus archivos. Revisa que sea el viejo y que no tenga nada que quieras guardar; no cuentes con recuperarlo.
+1. `/` abre el portafolio y `/cv` la hoja de vida. «Atrás» regresa.
+2. Orden: Sobre mí, Proyectos, Kreatika (probador y moldería), The Assembly, The Dad's Archive, Gestión de producto, Sensual Flora e IA.
+3. El fondo empieza crema y se oscurece al bajar, sin llegar a negro.
+4. El probador gira y marca las cotas; al tocar un molde sale el hilo hasta la camisa.
+5. En The Assembly funcionan la lupa, los mockups que giran y la tira de fotos.
+6. «ES / EN» cambia el idioma en las dos páginas.
+7. «Descargar CV (PDF)» baja el PDF.
+8. En celular la página no se mueve hacia los lados.
 
 ## Qué es cada archivo
 
@@ -61,11 +34,12 @@ Solo cuando la página nueva funcione: repositorio **viejo** → **Settings** �
 | `index.html` | Portafolio |
 | `cv.html` | Hoja de vida |
 | `estilos.css` | Diseño |
-| `sitio.js` | Idioma, ampliar fotos y probador |
+| `sitio.js` | Movimiento, idioma, probador, moldería y colecciones |
 | `idioma.js` | Textos en inglés. La llave es el texto en español exacto: si cambias el español, cambia también la llave |
-| `probador-vistas.js` y `probador-cotas.js` | Imágenes del probador 3D |
+| `probador.js` | Vistas del probador 3D |
 | `vercel.json` | Direcciones sin `.html` |
 | `CV-Simon-Jaramillo-Cerra.pdf` | PDF del botón de descarga |
-| Los `.jpg` y `.webp` | Fotos |
+| `ta-…webp` | Fotos de The Assembly y mockups |
+| Los demás `.jpg` y `.webp` | Fotos |
 
-*Los nombres de los botones de GitHub y Vercel no se comprobaron hoy en la documentación de cambio de repositorio. Si alguno no coincide, no borres nada y toma una captura de la pantalla.*
+Los textos de la lupa, los procesos y la mesa de ingeniería también están al comienzo de `sitio.js`.
