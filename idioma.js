@@ -674,5 +674,9 @@ window.EN = {
  "Ir a Hoja de vida →": "Go to résumé →",
  "Volver arriba ↑": "Back to top ↑",
  "Hoja de vida →": "Résumé →",
- "Diseñador de modas · Patronaje 3D (CLO 3D / Optitex) · Sistemas de producto con IA · Medellín, Colombia": "Fashion designer · 3D patternmaking (CLO 3D / Optitex) · AI product systems · Medellín, Colombia"
+ "Diseñador de modas · Patronaje 3D (CLO 3D / Optitex) · Sistemas de producto con IA · Medellín, Colombia": "Fashion designer · 3D patternmaking (CLO 3D / Optitex) · AI product systems · Medellín, Colombia",
+ "Ir a una pantalla": "Go to a screen",
+ "Pausar": "Pause",
+ "Seguir": "Play",
+ "Amorios · Patronaje 3D": "Amorios · 3D patternmaking"
 };
