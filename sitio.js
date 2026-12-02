@@ -325,18 +325,6 @@ var ARCHIVO=[{"f":"25","nombre":"The Archive Army Jacket","ve":"Teñida ya confe
   todos('.tonos button').forEach(function (b) { b.addEventListener('click', function () { document.documentElement.setAttribute('data-tono', b.getAttribute('data-tono')); todos('.tonos button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); ultimo = ''; fondo(); }); });
   fondo();
 
-  /* ---------- la IA propone, el juicio decide ---------- */
-  var DICE = { gusto: 'Gusto: saber qué vale la pena en proporción, color y material.', sens: 'Sensibilidad, dentro del gusto: notar el matiz. Un tono de lavado, una costura que pide desgaste, una caída que no convence.', criterio: 'Criterio: las razones de la elección. La marca, quien la va a usar, el proveedor, el costo y el tiempo.', juicio: 'Juicio: decidir qué se aprueba, qué se corrige y qué se descarta. También lo que propone la IA.' };
-  var ORDEN = ['gusto', 'sens', 'criterio', 'juicio'], cual = -1, reloj = null, solo = !quieto;
-  function decir(k) {
-    $('filtroDice').textContent = T(DICE[k]);
-    todos('.filtro [data-v]').forEach(function (b) { var v = b.getAttribute('data-v'); b.classList.toggle('activa', v === k); b.setAttribute('aria-pressed', String(v === k)); });
-  }
-  function otra() { cual = (cual + 1) % ORDEN.length; decir(ORDEN[cual]); }
-  todos('.filtro [data-v]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); solo = false; clearInterval(reloj); reloj = null; cual = ORDEN.indexOf(b.getAttribute('data-v')); decir(ORDEN[cual]); }); });
-  decir('gusto'); cual = 0;
-  aLaVista(document.querySelector('.filtro'), function (v) { if (v && solo && !reloj) reloj = setInterval(otra, 3400); if (!v && reloj) { clearInterval(reloj); reloj = null; } });
-
   /* ---------- la lupa del tiempo ---------- */
   var mesa = $('mesaLupa'), lente = $('lente'), foto = $('lupaFoto'), pos = { x: 0.5, y: 0.46 }, aumento = 2.6, pieza = 0, paseo = !quieto, cuadro = null, vista = false;
   function pintar() {
@@ -425,7 +413,6 @@ var ARCHIVO=[{"f":"25","nombre":"The Archive Army Jacket","ve":"Teñida ya confe
   if (llamados.length && !quieto) { llamados[0].classList.add('va'); setInterval(function () { llamados[va].classList.remove('va'); va = (va + 1) % llamados.length; llamados[va].classList.add('va'); }, 2400); }
 
   if (window.I18N) window.I18N.alCambiar(function () {
-    if (cual >= 0) decir(ORDEN[cual]);
     var a = ARCHIVO[pieza]; $('lupaNombre').textContent = T(a.nombre); $('lupaVe').textContent = T(a.ve); foto.alt = T(a.nombre);
     proceso(pr); pieza2(pzActual); setTimeout(fondo, 80);
   });
@@ -441,4 +428,43 @@ var ARCHIVO=[{"f":"25","nombre":"The Archive Army Jacket","ve":"Teñida ya confe
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(colocar);
     setTimeout(function () { document.documentElement.classList.add('suave'); }, 2000);
   });
+})();
+;
+(function () {
+  if (!document.querySelector('.filtro')) return;
+  var $ = function (i) { return document.getElementById(i); };
+  var todos = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var aLaVista = function (el, hacer) { if (!('IntersectionObserver' in window)) { hacer(true); return; } new IntersectionObserver(function (es) { hacer(es[es.length - 1].isIntersecting); }, { threshold: 0.15 }).observe(el); };
+  function T(s) { return window.I18N ? window.I18N.tr(s) : s; }
+  /* ---------- la IA propone, el juicio decide ---------- */
+  var DICE = { gusto: 'Gusto: saber qué vale la pena en proporción, color y material.', sens: 'Sensibilidad, dentro del gusto: notar el matiz. Un tono de lavado, una costura que pide desgaste, una caída que no convence.', criterio: 'Criterio: las razones de la elección. La marca, quien la va a usar, el proveedor, el costo y el tiempo.', juicio: 'Juicio: decidir qué se aprueba, qué se corrige y qué se descarta. También lo que propone la IA.' };
+  var ORDEN = ['gusto', 'sens', 'criterio', 'juicio'], cual = -1, reloj = null, solo = !quieto;
+  function decir(k) {
+    $('filtroDice').textContent = T(DICE[k]);
+    todos('.filtro [data-v]').forEach(function (b) { var v = b.getAttribute('data-v'); b.classList.toggle('activa', v === k); b.setAttribute('aria-pressed', String(v === k)); });
+  }
+  function otra() { cual = (cual + 1) % ORDEN.length; decir(ORDEN[cual]); }
+  todos('.filtro [data-v]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); solo = false; clearInterval(reloj); reloj = null; cual = ORDEN.indexOf(b.getAttribute('data-v')); decir(ORDEN[cual]); }); });
+  decir('gusto'); cual = 0;
+  aLaVista(document.querySelector('.filtro'), function (v) { if (v && solo && !reloj) reloj = setInterval(otra, 3400); if (!v && reloj) { clearInterval(reloj); reloj = null; } });
+
+
+  if (window.I18N) window.I18N.alCambiar(function () { if (cual >= 0) decir(ORDEN[cual]); });
+})();
+;
+(function () {
+  var pared = document.getElementById('arcoPared'); if (!pared) return;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pantallas = Array.prototype.slice.call(pared.querySelectorAll('.pantalla-arco')), giro = 0, N = pantallas.length;
+  function girar(d) { giro = ((giro + d) % N + N) % N; pantallas.forEach(function (el, i) { el.setAttribute('data-idx', String((i + giro) % N)); }); }
+  document.getElementById('rotarIzq').addEventListener('click', function () { girar(-1); });
+  document.getElementById('rotarDer').addEventListener('click', function () { girar(1); });
+  pared.addEventListener('pointermove', function (e) { if (quieto || e.pointerType !== 'mouse') return; var r = pared.getBoundingClientRect(); pared.style.transform = 'rotateY(' + (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2) + 'deg)'; });
+  pared.addEventListener('pointerleave', function () { pared.style.transform = ''; });
+  var fin = document.getElementById('finProyectos');
+  if (fin && !quieto && 'IntersectionObserver' in window) {
+    fin.classList.add('espera');
+    new IntersectionObserver(function (es) { fin.classList.toggle('visible', es[es.length - 1].isIntersecting); }, { threshold: 0.2 }).observe(fin.parentNode);
+  }
 })();
