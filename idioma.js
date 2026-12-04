@@ -678,5 +678,15 @@ window.EN = {
  "Ir a una pantalla": "Go to a screen",
  "Pausar": "Pause",
  "Seguir": "Play",
- "Amorios · Patronaje 3D": "Amorios · 3D patternmaking"
+ "Amorios · Patronaje 3D": "Amorios · 3D patternmaking",
+ "Portada": "Cover",
+ "Diseño de modas": "Fashion design",
+ "+ sistemas": "+ systems",
+ "3D & IA.": "3D & AI.",
+ "Del molde al último lavado. La IA propone; el juicio decide.": "From pattern to final wash. AI suggests; judgment decides.",
+ "Ver proyectos ↓": "See projects ↓",
+ "Años en moda": "Years in fashion",
+ "Etapas en el checklist de Kreatika": "Stages in Kreatika’s checklist",
+ "En portada": "On the cover",
+ "Elegir el proyecto de la portada": "Choose the cover project"
 };
